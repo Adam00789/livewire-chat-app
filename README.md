@@ -27,32 +27,19 @@ Built with **React, Node.js, Express, Socket.io, and MongoDB Atlas.**
 | Database | MongoDB Atlas |
 | Security | bcrypt password hashing |
 
-## Project Structure
-chat-app/
 
-├── client/          # React frontend
-
-│   └── src/
-
-│       ├── App.js
-
-│       ├── Login.js
-
-│       ├── ChatRoom.js
-
-│       └── socket.js
-
-└── server/          # Node.js backend
-
-├── server.js
-
-└── .env.example
 
 
 
 ## Setup
 
 You need two terminals.
+## Getting the Code
+
+```bash
+git clone https://github.com/Adam00789/livewire-chat-app.git
+cd livewire-chat-app
+```
 
 ### 1. Server
 
