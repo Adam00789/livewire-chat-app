@@ -210,40 +210,44 @@ function ChatRoom({ credentials }) {
                      alignSelf: mine ? 'flex-end' : 'flex-start',
                      maxWidth: '65%',
                      marginTop: sameSenderAsPrev ? '1px' : '10px',
-                     background: mine ? '#005c4b' : '#202c33',
-                     color: 'white',
-                     padding: '6px 10px 4px',
-                     borderRadius: mine ? '12px 12px 2px 12px' : '12px 12px 12px 2px',
-                     boxShadow: '0 1px 1px rgba(0,0,0,0.3)',
-                     position: 'relative'
+                     display: 'flex',
+                     flexDirection: mine ? 'row' : 'row-reverse',
+                     alignItems: 'center',
+                     gap: '4px'
                    }}>
-                {!mine && !sameSenderAsPrev && (
-                  <div style={{ fontSize: '0.75em', color: '#00a884', marginBottom: '2px', fontWeight: 'bold' }}>
-                    {m.username}
-                  </div>
-                )}
-                <div style={{ fontSize: '0.95em', wordBreak: 'break-word', fontStyle: m.deleted ? 'italic' : 'normal', color: m.deleted ? '#8696a0' : 'white' }}>
-                  {m.text}
-                </div>
-                <div style={{ display: 'flex', justifyContent: 'flex-end', alignItems: 'center', gap: '4px', marginTop: '2px' }}>
-                  <span style={{ fontSize: '0.65em', color: mine ? '#a8c7bb' : '#8696a0' }}>{formatTime(m.time)}</span>
-                  {mine && !m.deleted && <span style={{ fontSize: '0.7em', color: '#53bdeb' }} title="delivered">✓✓</span>}
-                </div>
                 {canDelete(m) && hoveredId === m._id && (
                   <span onClick={() => deleteMessage(m._id)}
                         title="Delete message"
                         style={{
-                          position: 'absolute',
-                          top: '2px',
-                          left: mine ? '-26px' : 'auto',
-                          right: mine ? 'auto' : '-26px',
                           cursor: 'pointer',
                           color: '#ff6b6b',
-                          fontSize: '0.9em'
+                          fontSize: '1em',
+                          padding: '4px',
+                          flexShrink: 0
                         }}>
                     🗑
                   </span>
                 )}
+                <div style={{
+                       background: mine ? '#005c4b' : '#202c33',
+                       color: 'white',
+                       padding: '6px 10px 4px',
+                       borderRadius: mine ? '12px 12px 2px 12px' : '12px 12px 12px 2px',
+                       boxShadow: '0 1px 1px rgba(0,0,0,0.3)'
+                     }}>
+                  {!mine && !sameSenderAsPrev && (
+                    <div style={{ fontSize: '0.75em', color: '#00a884', marginBottom: '2px', fontWeight: 'bold' }}>
+                      {m.username}
+                    </div>
+                  )}
+                  <div style={{ fontSize: '0.95em', wordBreak: 'break-word', fontStyle: m.deleted ? 'italic' : 'normal', color: m.deleted ? '#8696a0' : 'white' }}>
+                    {m.text}
+                  </div>
+                  <div style={{ display: 'flex', justifyContent: 'flex-end', alignItems: 'center', gap: '4px', marginTop: '2px' }}>
+                    <span style={{ fontSize: '0.65em', color: mine ? '#a8c7bb' : '#8696a0' }}>{formatTime(m.time)}</span>
+                    {mine && !m.deleted && <span style={{ fontSize: '0.7em', color: '#53bdeb' }} title="delivered">✓✓</span>}
+                  </div>
+                </div>
               </div>
             );
           })}
